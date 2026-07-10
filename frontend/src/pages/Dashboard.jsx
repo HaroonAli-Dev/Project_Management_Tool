@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getProjects, deleteProject } from '../api';
 import Sidebar from '../components/Sidebar';
@@ -15,13 +15,14 @@ const getEmoji = (title) => {
 const Dashboard = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
 
   useEffect(() => {
     fetchProjects();
-  }, []);
+  }, [location.pathname]);
 
   const fetchProjects = async () => {
     setLoading(true);
